@@ -36,7 +36,7 @@ export function assertGulfOrderResponse(res, requestedCount) {
     'Gulf orders array present': (response) =>
       Array.isArray(response.orders),
     'Gulf orders length matches count': (response) =>
-      response.orders.length === response.count,
+      Array.isArray(response.orders) && response.orders.length === response.count,
 
     // Partner-level validation
     'Gulf partnerCode is correct': (response) =>

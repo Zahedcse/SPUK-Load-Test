@@ -30,7 +30,8 @@ export function assertRiaOrderResponse(res, requestedCount) {
     'RIA success is true': (b) => b.success === true,
     'RIA count matches requested': (b) => b.count === requestedCount,
     'RIA orders array present': (b) => Array.isArray(b.orders),
-    'RIA orders length matches count': (b) => b.orders.length === b.count,
+    'RIA orders length matches count': (b) =>
+      Array.isArray(b.orders) && b.orders.length === b.count,
 
     // Partner-level validation
     'RIA partnerCode is ria': (b) => b.partnerCode === 'ria',

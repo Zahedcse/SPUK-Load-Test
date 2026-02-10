@@ -1,9 +1,5 @@
-import { htmlReport } from "https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js";
+import { generateExecutiveReport } from './executive-report.js';
 
-// Default parent directory under which all reports will be placed.
-// This code runs inside k6's JS runtime and cannot create filesystem
-// directories itself, so callers should ensure the folder exists before
-// running k6 (we provide a Node helper `utils/ensure-report-dir.js`).
 function getTimestamp() {
   const now = new Date();
 
@@ -23,8 +19,6 @@ export function generateReportPath(folder, prefix) {
 
   const fileName = prefix ? `${prefix}-${timestamp}.html` : `${timestamp}.html`;
 
-  // Always place reports under the `reports` parent directory unless a
-  // different parent is supplied by callers via `handleSummaryFactory`.
   return folder ? `${folder}/${fileName}` : fileName;
 }
 
@@ -33,11 +27,15 @@ export function buildSummaryReport(reportFolder, reportPrefix, parentDir = 'repo
 
   return function handleSummary(data) {
     const reportPath = generateReportPath(fullFolder, reportPrefix);
+    const title = reportPrefix
+      ? reportPrefix.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+      : 'Performance Test Report';
 
-    console.log(`HTML report generated: ${reportPath}`);
+    console.log(`Executive report generated: ${reportPath}`);
 
     return {
-      [reportPath]: htmlReport(data),
+      stdout: JSON.stringify({ status: 'complete', report: reportPath }) + '\n',
+      [reportPath]: generateExecutiveReport(data, title),
     };
   };
 }

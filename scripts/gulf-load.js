@@ -4,14 +4,14 @@ import { buildSummaryReport } from '../utils/reporting.js';
 import { getHeaders } from '../config/headers.js';
 import { thresholds } from '../config/thresholds.js';
 import { getBaseUrl } from '../utils/environment.js';
-
+import { assertGulfOrderResponse } from '../utils/assertions-gulf.js';
 export const options = {
   scenarios: {
-    gulf_normal_load: {
+    gulf_baseline: {
       executor: 'per-vu-iterations',
       vus: 1,
-      iterations: 1,
-      maxDuration: '1s',
+      iterations: 100,
+      maxDuration: '5m',
     },
   },
   thresholds,
@@ -33,11 +33,11 @@ export default function () {
     { headers: getHeaders() }
   );
 
-  console.log(res.body);
-
   check(res, {
     'Gulf request accepted': (r) => r.status === 201,
   });
+
+  assertGulfOrderResponse(res, 10);
 }
 
 export const handleSummary = buildSummaryReport(REPORT_FOLDER, REPORT_PREFIX);

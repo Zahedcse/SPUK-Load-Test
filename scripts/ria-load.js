@@ -4,14 +4,15 @@ import { getHeaders } from '../config/headers.js';
 import { thresholds } from '../config/thresholds.js';
 import { getBaseUrl } from '../utils/environment.js';
 import { buildSummaryReport } from '../utils/reporting.js';
+import { assertRiaOrderResponse } from '../utils/assertions-ria.js';
 
 export const options = {
   scenarios: {
-    ria_normal_load: {
+    ria_baseline: {
       executor: 'per-vu-iterations',
       vus: 1,
-      iterations: 1,
-      maxDuration: '1s',
+      iterations: 100,
+      maxDuration: '10m',
     },
   },
   thresholds,
@@ -35,7 +36,7 @@ export default function () {
     'RIA request accepted': (r) => r.status === 201,
   });
 
-
+  assertRiaOrderResponse(res, 5);
 }
 
 export const handleSummary = buildSummaryReport(REPORT_FOLDER, REPORT_PREFIX);
