@@ -3,7 +3,7 @@ import { check } from 'k6';
 import { getHeaders } from '../config/headers.js';
 import { thresholds } from '../config/thresholds.js';
 import { getBaseUrl } from '../utils/environment.js';
-import { htmlReport } from 'https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js';
+import { buildSummaryReport } from '../utils/reporting.js';
 
 export const options = {
   scenarios: {
@@ -16,6 +16,10 @@ export const options = {
   },
   thresholds,
 };
+
+// Optional report configuration (set to null/"" to disable)
+const REPORT_FOLDER = 'spuk-ria';
+const REPORT_PREFIX = 'ria-load';
 
 export default function () {
   const payload = JSON.stringify({ count: 5 });
@@ -34,9 +38,4 @@ export default function () {
 
 }
 
-export function handleSummary(data) {
-  return htmlReport({
-    reportDir: 'reports',
-    filename: 'ria-load.html',
-  })
-}
+export const handleSummary = buildSummaryReport(REPORT_FOLDER, REPORT_PREFIX);

@@ -1,5 +1,6 @@
 import http from 'k6/http';
 import { check } from 'k6';
+import { buildSummaryReport } from '../utils/reporting.js';
 import { getHeaders } from '../config/headers.js';
 import { thresholds } from '../config/thresholds.js';
 import { getBaseUrl } from '../utils/environment.js';
@@ -15,6 +16,10 @@ export const options = {
   },
   thresholds,
 };
+
+// Optional report configuration (set to null/"" to disable)
+const REPORT_FOLDER = 'spuk-gulf';
+const REPORT_PREFIX = 'gulf-inbound';
 
 export default function () {
   const payload = JSON.stringify({
@@ -34,3 +39,5 @@ export default function () {
     'Gulf request accepted': (r) => r.status === 201,
   });
 }
+
+export const handleSummary = buildSummaryReport(REPORT_FOLDER, REPORT_PREFIX);
