@@ -1,2 +1,8 @@
 # Ignore generated k6 HTML reports
 reports/
+
+# Claude Code local settings
+.claude/
+
+# Windows reserved device names
+nul
